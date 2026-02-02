@@ -1,0 +1,27 @@
+name: TEST
+
+services:
+  backend:
+    build: ./backend/
+    container_name: "backend"
+    restart: unless-stopped
+    expose:
+      - "8080"
+    networks:
+      - internal-net
+
+  nginx:
+    image: nginx
+    container_name: "nginx"
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - internal-net
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+
+networks:
+  internal-net:
